@@ -32,7 +32,7 @@ const CONFIG = {
     secondKm: "លោក និង លោកស្រី · មាតាបិតាកូនក្រមុំ"
   },
   photos: {
-    hero: "assets/hero.jpg",
+    hero: "hero.jpg",
     gallery: [
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
