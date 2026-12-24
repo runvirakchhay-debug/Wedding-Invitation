@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6eee1">
+  <meta name="description" content="Thank you for celebrating our wedding with us.">
+  <title>Thank You · PHAT NARIN &amp; PRING CHROUEB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Khmer:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="thank-you-page" aria-labelledby="thankYouTitle">
+      <article class="thank-you-card">
+        <div class="contract-seal thank-you-seal" aria-hidden="true">R · C</div>
+        <div class="language-switch thank-you-lang" role="group" aria-label="Choose language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="km" aria-pressed="false">ខ្មែរ</button>
+        </div>
+        <p class="eyebrow thank-you-eyebrow" id="thankYouEyebrow"></p>
+        <h1 class="thank-you-title" id="thankYouTitle"></h1>
+        <p class="thank-you-greeting" id="thankYouGreeting"></p>
+        <div class="decree-rule"></div>
+        <p class="thank-you-message" id="thankYouMessage"></p>
+        <div class="decree-rule"></div>
+        <p class="thank-you-signoff" id="thankYouSignoff"></p>
+        <p class="thank-you-names" id="thankYouNames"></p>
+        <p class="thank-you-khmer" id="thankYouKhmer"></p>
+        <span class="footer-flourish thank-you-flourish" aria-hidden="true">❧</span>
+        <a class="submit-button thank-you-back" href="index.html" id="backButton"></a>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const TEXT_CONTENT = {
+      en: {
+        pageTitle: "Thank You · PHAT NARIN & PRING CHROUEB",
+        langLabel: "Choose language",
+        eyebrow: "With grateful hearts",
+        title: "Thank You",
+        greetingNamed: "Dear {name},",
+        greetingDefault: "Dear cherished guest,",
+        message: "Thank you for celebrating our wedding with us. Having you there made our day even more special. We’re grateful for your warm wishes, your love, and the memories we shared. Thank you for being part of the beginning of our life together.",
+        signoff: "With love & gratitude,",
+        names: "PHAT NARIN & PRING CHROUEB",
+        khmer: "ផាត ណារិន & ព្រីង ច្រឺប",
+        back: "Back to Invitation"
+      },
+      km: {
+        pageTitle: "សូមអរគុណ · ផាត ណារិន & ព្រីង ច្រឺប",
+        langLabel: "ជ្រើសរើសភាសា",
+        eyebrow: "ដោយក្តីដឹងគុណយ៉ាងជ្រាលជ្រៅ",
+        title: "សូមអរគុណ",
+        greetingNamed: "ជូនចំពោះ {name},",
+        greetingDefault: "ជូនចំពោះភ្ញៀវកិត្តិយសជាទីស្រឡាញ់,",
+        message: "សូមអរគុណដែលបានចូលរួមអបអរសាទរពិធីមង្គលការរបស់យើង។ វត្តមានរបស់អ្នកបានធ្វើឱ្យថ្ងៃពិសេសរបស់យើងកាន់តែមានន័យ។ យើងខ្ញុំសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះពាក្យជូនពរដ៏កក់ក្តៅ ក្តីស្រឡាញ់ និងអនុស្សាវរីយ៍ដ៏ស្រស់ស្អាតដែលយើងបានចែករំលែករួមគ្នា។ សូមអរគុណដែលបានក្លាយជាផ្នែកមួយនៃការចាប់ផ្តើមជីវិតរួមគ្នារបស់យើង។",
+        signoff: "ដោយក្តីស្រឡាញ់ និងការដឹងគុណ,",
+        names: "PHAT NARIN & PRING CHROUEB",
+        khmer: "ផាត ណារិន & ព្រីង ច្រឺប",
+        back: "ត្រឡប់ទៅលិខិតអញ្ជើញ"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const guestName = (params.get("name") || "").trim().slice(0, 100);
+    let currentLanguage = params.get("lang") === "km" ? "km" : "en";
+
+    function render(lang) {
+      currentLanguage = TEXT_CONTENT[lang] ? lang : "en";
+      const t = TEXT_CONTENT[currentLanguage];
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      document.querySelector(".thank-you-lang").setAttribute("aria-label", t.langLabel);
+      document.querySelectorAll("[data-language]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.language === currentLanguage));
+      });
+      document.getElementById("thankYouEyebrow").textContent = t.eyebrow;
+      document.getElementById("thankYouTitle").textContent = t.title;
+      document.getElementById("thankYouGreeting").textContent = guestName
+        ? t.greetingNamed.replace("{name}", guestName)
+        : t.greetingDefault;
+      document.getElementById("thankYouMessage").textContent = t.message;
+      document.getElementById("thankYouSignoff").textContent = t.signoff;
+      document.getElementById("thankYouNames").textContent = t.names;
+      document.getElementById("thankYouKhmer").textContent = t.khmer;
+      document.getElementById("backButton").textContent = t.back;
+    }
+
+    function setupAmbient() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ambient = document.getElementById("ambient");
+      const romdoulFlower = `
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <g transform="translate(1.2 2)" fill="#e5aa3d">
+            <path d="M24 3C18 7 11 17 15 26c2 4 5 6 9 8 4-2 7-4 9-8 4-9-3-19-9-23Z"/>
+            <path d="M20 19C13 17 5 19 2 26c-3 7 3 13 11 15 7 1 13-3 16-9-4-4-7-8-9-13Z"/>
+            <path d="M28 19c7-2 15 0 18 7 3 7-3 13-11 15-7 1-13-3-16-9 4-4 7-8 9-13Z"/>
+          </g>
+          <g stroke="#423a32" stroke-width="1.1" stroke-linejoin="round">
+            <path d="M24 3C18 7 11 17 15 26c2 4 5 6 9 8 4-2 7-4 9-8 4-9-3-19-9-23Z" fill="#ffd47c"/>
+            <path d="M20 19C13 17 5 19 2 26c-3 7 3 13 11 15 7 1 13-3 16-9-4-4-7-8-9-13Z" fill="#ffcf70"/>
+            <path d="M28 19c7-2 15 0 18 7 3 7-3 13-11 15-7 1-13-3-16-9 4-4 7-8 9-13Z" fill="#ffd984"/>
+          </g>
+          <circle cx="24" cy="24" r="8.3" fill="#ffd47a" stroke="#423a32" stroke-width="1.2"/>
+          <path d="M24 24v-8M23 25l-6 4M25 25l6 4" fill="none" stroke="#423a32" stroke-linecap="round" stroke-width="1.5"/>
+        </svg>`;
+      for (let i = 0; i < 11; i++) {
+        const flower = document.createElement("span");
+        flower.className = "romdoul";
+        flower.setAttribute("aria-hidden", "true");
+        flower.innerHTML = romdoulFlower;
+        flower.style.setProperty("--left", `${Math.random() * 100}%`);
+        flower.style.setProperty("--size", `${20 + Math.random() * 18}px`);
+        flower.style.setProperty("--duration", `${14 + Math.random() * 14}s`);
+        flower.style.setProperty("--delay", `${-Math.random() * 26}s`);
+        ambient.append(flower);
+      }
+    }
+
+    document.querySelectorAll("[data-language]").forEach((btn) => {
+      btn.addEventListener("click", () => render(btn.dataset.language));
+    });
+    render(currentLanguage);
+    setupAmbient();
+  </script>
+</body>
+</html>

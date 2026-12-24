@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6eee1">
+  <meta name="description" content="A wedding invitation celebrating love, family, and a lifetime together.">
+  <title>A Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://formspree.io" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Khmer:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="cover" id="cover" aria-label="Wedding invitation cover">
+      <div class="cover-art-stage">
+        <img class="cover-garland" src="assets/cover-garland.jpg" alt="" aria-hidden="true">
+        <div class="cover-content cover-top">
+          <p class="eyebrow" id="coverEyebrow"></p>
+          <h1 id="coverNames"></h1>
+          <span class="khmer-names" id="coverKhmer"></span>
+          <p class="cover-date" id="coverDate"></p>
+          <div class="language-switch" role="group" aria-label="Choose invitation language">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <button type="button" data-language="km" aria-pressed="false">ខ្មែរ</button>
+          </div>
+          <p class="guest-pill" id="guestPill"></p>
+        </div>
+        <div class="cover-couple-wrap" aria-hidden="true">
+          <img class="cover-couple" src="assets/cover-couple.jpg" alt="">
+        </div>
+        <div class="cover-envelope-overlay">
+          <div class="envelope-wrap">
+            <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the wedding invitation">
+              <img class="envelope-frame tl" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+              <img class="envelope-frame tr" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+              <img class="envelope-frame bl" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+              <img class="envelope-frame br" src="assets/khmer-retro.png" alt="" aria-hidden="true">
+              <span class="envelope-label" id="envelopeLabel"></span>
+              <span class="flap" aria-hidden="true"></span>
+              <span class="seal" aria-hidden="true" id="sealMark"></span>
+            </div>
+            <div class="photo-reveal" id="photoReveal" aria-hidden="true"><img id="revealImage" alt=""></div>
+          </div>
+          <p class="cover-hint" id="coverHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <article class="invitation" id="invitation" aria-label="Wedding invitation details" aria-hidden="true">
+      <div class="invite-inner">
+        <header class="invite-topline">
+          <span class="invite-mark" id="inviteMark"></span>
+          <div class="header-actions">
+            <div class="language-switch" role="group" aria-label="Choose invitation language">
+              <button type="button" data-language="en" aria-pressed="true">EN</button>
+              <button type="button" data-language="km" aria-pressed="false">ខ្មែរ</button>
+            </div>
+            <button type="button" class="icon-button" id="musicButton" aria-pressed="false">♪ <span id="musicLabel"></span></button>
+          </div>
+        </header>
+        <section class="hero-card" aria-labelledby="heroNames">
+          <div class="hero-photo-wrap"><img class="hero-photo" id="heroImage" alt=""></div>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h2 id="heroNames"></h2>
+          <p class="hero-khmer" id="heroKhmer"></p>
+          <p class="quote" id="quote"></p>
+          <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+            <div class="count-item"><span class="count-number" id="days">--</span><span class="count-label" id="daysLabel">Days</span></div>
+            <div class="count-item"><span class="count-number" id="hours">--</span><span class="count-label" id="hoursLabel">Hours</span></div>
+            <div class="count-item"><span class="count-number" id="minutes">--</span><span class="count-label" id="minutesLabel">Minutes</span></div>
+            <div class="count-item"><span class="count-number" id="seconds">--</span><span class="count-label" id="secondsLabel">Seconds</span></div>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <p id="programKicker"></p>
+          <h2 id="programTitle"></h2>
+        </div>
+        <section class="contract" aria-label="Ceremony program and venue">
+          <div class="contract-seal" id="contractSeal" aria-hidden="true"></div>
+          <p class="contract-kicker" id="contractKicker"></p>
+          <h3 id="contractNames"></h3>
+          <p class="contract-copy" id="contractCopy"></p>
+          <p class="family-line" id="familyOne"></p>
+          <p class="family-line" id="familyTwo"></p>
+          <div class="decree-rule"></div>
+          <div class="detail-date" id="detailDate"></div>
+          <div class="detail-time" id="detailTime"></div>
+          <p class="venue-name" id="venueName"></p>
+          <p class="venue-address" id="venueAddress"></p>
+          <div class="venue-actions">
+            <button type="button" class="small-link" id="copyAddress"></button>
+            <a class="small-link" id="mapLink" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="decree-rule"></div>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+
+        <div class="section-heading">
+          <p id="galleryKicker"></p>
+          <h2 id="galleryTitle"></h2>
+        </div>
+        <section class="gallery" aria-label="Wedding photo gallery">
+          <div class="gallery-image-wrap"><img class="gallery-image" id="galleryImage" alt=""></div>
+          <div class="gallery-controls">
+            <button type="button" id="galleryPrev" aria-label="Previous photo">‹</button>
+            <span class="gallery-count" id="galleryCount" aria-live="polite"></span>
+            <button type="button" id="galleryNext" aria-label="Next photo">›</button>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <p id="rsvpKicker"></p>
+          <h2 id="rsvpTitle"></h2>
+        </div>
+        <section class="rsvp" aria-label="RSVP">
+          <p class="rsvp-intro" id="rsvpIntro"></p>
+          <form id="rsvpForm" action="https://formspree.io/f/mdezpqdj" method="POST">
+            <div class="form-row">
+              <label for="rsvpName" id="nameLabel"></label>
+              <input id="rsvpName" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="rsvpEmail" id="emailLabel"></label>
+              <input id="rsvpEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-row">
+              <label for="attendance" id="attendanceLabel"></label>
+              <select id="attendance" name="attendance" required>
+                <option value="yes" id="attendYes"></option>
+                <option value="no" id="attendNo"></option>
+              </select>
+            </div>
+            <div class="form-row" id="guestCountRow">
+              <label for="guestCount" id="guestCountLabel"></label>
+              <select id="guestCount" name="guestCount"></select>
+            </div>
+            <div class="form-row">
+              <label for="rsvpNote" id="noteLabel"></label>
+              <textarea id="rsvpNote" name="note"></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="rsvpWebsite">Website</label>
+              <input id="rsvpWebsite" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" id="rsvpFormLoadedAt" name="form_loaded_at" value="">
+            <button class="submit-button" type="submit" id="submitLabel"></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <footer class="footer">
+          <span class="footer-flourish">❧</span>
+          <p id="footerText"></p>
+          <button type="button" class="icon-button" id="replayButton" style="margin-top:14px"></button>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
