@@ -327,13 +327,15 @@ function setupAmbient() {
           <circle cx="24" cy="24" r="8.3" fill="#ffd47a" stroke="#423a32" stroke-width="1.2"/>
           <path d="M24 24v-8M23 25l-6 4M25 25l6 4" fill="none" stroke="#423a32" stroke-linecap="round" stroke-width="1.5"/>
         </svg>`;
-  for (let i = 0; i < 11; i++) {
+  const isMobile = window.innerWidth < 600;
+  const flowerCount = isMobile ? 9 : 12;
+  for (let i = 0; i < flowerCount; i++) {
     const flower = document.createElement("span");
     flower.className = "romdoul";
     flower.setAttribute("aria-hidden", "true");
     flower.innerHTML = romdoulFlower;
     flower.style.setProperty("--left", `${Math.random() * 100}%`);
-    flower.style.setProperty("--size", `${20 + Math.random() * 18}px`);
+    flower.style.setProperty("--size", `${(isMobile ? 16 : 20) + Math.random() * (isMobile ? 12 : 16)}px`);
     flower.style.setProperty("--duration", `${14 + Math.random() * 14}s`);
     flower.style.setProperty("--delay", `${-Math.random() * 26}s`);
     ambient.append(flower);
